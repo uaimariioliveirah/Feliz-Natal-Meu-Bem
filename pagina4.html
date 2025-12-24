@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Meio do caminho</title>
+
+  <style>
+    body{margin:0;background:#efe9df;}
+    .wrap{position:relative;width:100%;max-width:1366px;margin:0 auto;}
+    .bg{width:100%;height:auto;display:block;}
+
+    .layer{position:absolute;inset:0;pointer-events:none;}
+
+    /* fotos circulares */
+    .avatar{
+      position:absolute;
+      width:92px;height:92px;
+      border-radius:999px;
+      overflow:hidden;
+      border:6px solid #7a0f12;
+      box-shadow:0 14px 30px rgba(0,0,0,.18);
+      transform: translate(-50%, -50%);
+      background:#fff;
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+
+    /* km no cantinho (mesma região do seu layout) */
+    .km{
+      position:absolute;
+      right:10%;
+      bottom:10%;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 4.3vw, 70px);
+      color:#7a0f12;
+      letter-spacing:.5px;
+      text-shadow: 0 2px 0 rgba(0,0,0,.04);
+    }
+
+    /* SVG do caminho (invisível; se quiser ver, troque stroke para rgba(0,0,0,.25)) */
+    svg{width:100%;height:100%;}
+    .path{
+      fill:none;
+      stroke: transparent;
+      stroke-width: 10;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <!-- imagem do canva (SEM círculos e SEM o 1.348Km) -->
+    <img class="bg" src="assets/p4.png" alt="Sonhar com você é lindo">
+
+    <div class="layer">
+      <svg viewBox="0 0 1366 768" preserveAspectRatio="none">
+        <!-- Trilho aproximado seguindo seu desenho -->
+        <path id="track" class="path"
+          d="
+          M 105 640
+          C 210 560, 290 540, 360 600
+          C 430 660, 520 705, 610 640
+          C 700 575, 760 540, 835 600
+          C 920 670, 1010 710, 1090 610
+          C 1160 520, 1145 450, 1080 430
+          C 1000 405, 980 520, 1040 575
+          C 1105 635, 1220 610, 1185 500
+          C 1160 420, 1205 355, 1260 320
+          C 1320 280, 1335 220, 1285 190
+          C 1240 162, 1225 175, 1242 165
+          "
+        />
+      </svg>
+
+      <!-- Matheus (baixo/esquerda) -->
+      <div class="avatar" id="matheus">
+        <img src="assets/matheus.png" alt="Matheus">
+      </div>
+
+      <!-- Mariana (cima/direita) -->
+      <div class="avatar" id="mariana">
+        <img src="assets/mariana.png" alt="Mariana">
+      </div>
+
+      <div class="km" id="km">1.348Km</div>
+    </div>
+  </div>
+
+  <script>
+    const START_KM = 1348;
+    const END_KM   = 674;     // encontro no meio (metade)
+    const DURATION = 6000;    // ms
+
+    const path = document.getElementById("track");
+    const a = document.getElementById("matheus"); // começa no início do trilho
+    const b = document.getElementById("mariana"); // começa no fim do trilho
+    const kmEl = document.getElementById("km");
+
+    function formatKm(n){
+      const s = Math.round(n).toString();
+      return s.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + "Km";
+    }
+    function easeInOut(t){
+      return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2;
+    }
+    function move(el, pt){
+      el.style.left = (pt.x / 1366 * 100) + "%";
+      el.style.top  = (pt.y / 768  * 100) + "%";
+    }
+
+    function animate(){
+      const total = path.getTotalLength();
+      const mid = total * 0.5;
+
+      // inicial
+      move(a, path.getPointAtLength(0));
+      move(b, path.getPointAtLength(total));
+      kmEl.textContent = formatKm(START_KM);
+
+      const start = performance.now();
+
+      function frame(now){
+        const raw = Math.min(1, (now - start) / DURATION);
+        const t = easeInOut(raw);
+
+        const aLen = (mid) * t;                 // 0 -> meio
+        const bLen = total - (total - mid) * t; // fim -> meio
+
+        move(a, path.getPointAtLength(aLen));
+        move(b, path.getPointAtLength(bLen));
+
+        const km = START_KM + (END_KM - START_KM) * t;
+        kmEl.textContent = formatKm(km);
+
+        if(raw < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    window.addEventListener("load", animate);
+  </script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nossa história</title>
+
+  <style>
+    body{margin:0;background:#efe9df;}
+    .wrap{width:100%; max-width:980px; margin:0 auto;}
+    img{width:100%; height:auto; display:block;}
+
+    /* ====== BLOCO FINAL (corações clicáveis) ====== */
+    .final{
+      padding:40px 18px 70px;
+      text-align:center;
+    }
+    .final h2{
+      margin:0 0 22px;
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing:.5px;
+      color:#8c1d1d;
+      font-size:clamp(22px, 3.2vw, 34px);
+    }
+
+    .hearts{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap:18px;
+      max-width:720px;
+      margin:0 auto;
+      align-items:center;
+      justify-items:center;
+    }
+
+    .heart-btn{
+      width:120px;
+      height:90px;
+      border:0;
+      background:transparent;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      transition: transform .08s ease;
+    }
+    .heart-btn:active{transform:scale(.98)}
+    .heart-btn img{
+      width:100%;
+      height:auto;
+      display:block;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,.15));
+    }
+
+    @media (max-width:540px){
+      .heart-btn{width:95px;height:75px}
+      .hearts{grid-template-columns: repeat(2, minmax(0, 1fr));}
+    }
+
+    /* ====== MODAL DA MENSAGEM ====== */
+    .modal{
+      position:fixed; inset:0;
+      background:rgba(0,0,0,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:999;
+    }
+    .modal.open{display:flex;}
+    .modal-card{
+      width:min(620px, 100%);
+      background:#fff8f0;
+      border:1px solid rgba(140,29,29,.25);
+      border-radius:16px;
+      padding:18px 18px 16px;
+      box-shadow:0 18px 60px rgba(0,0,0,.35);
+    }
+    .modal-card .close{
+      float:right;
+      border:0;
+      background:#fff;
+      border:1px solid rgba(0,0,0,.12);
+      border-radius:12px;
+      padding:10px 12px;
+      cursor:pointer;
+    }
+    .modal-card h3{
+      margin:6px 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      color:#8c1d1d;
+      font-size:22px;
+    }
+    .modal-card p{
+      margin:0;
+      color:#8c1d1d;               /* mensagem em vermelho */
+      font-size:18px;
+      line-height:1.55;
+      white-space:pre-wrap;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <!-- Parte que rola -->
+    <img src="assets/p3_historia.png" alt="Nossa história">
+
+    <!-- Final só com corações -->
+    <section class="final">
+      <h2>E sabe o que eu amo em você?</h2>
+
+      <div class="hearts" id="hearts"></div>
+    </section>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <button class="close" onclick="closeModal()">Fechar</button>
+      <h3>💌</h3>
+      <p id="modalText"></p>
+    </div>
+  </div>
+
+  <script>
+    // ✅ Coloque aqui as mensagens (em vermelho) que vão aparecer ao clicar
+    const mensagens = [
+      "Seu jeitinho desastrado.",
+      "O cuidado em cada detalhe.",
+      "A sua preocupação constante em manter o que temos bem.",
+      "Quando você me chama de princesa.",
+      "Quando fala da sua rotina.",
+      "Quando faz suas coisinhas de advogado.",
+      "Quando você abre a câmera.",
+      "Quando você fica com raiva por algo que fazem comigo.",
+      "Quando me protege mesmo de longe.",
+      "Quando assiste coisinhas comigo só pra estar ali.",
+      "Quando fala que quer passar o resto da vida comigo.",
+      "Eu te amo em cada detalhe, Matheus."
+    ];
+
+    const heartsEl = document.getElementById("hearts");
+    const modal = document.getElementById("modal");
+    const modalText = document.getElementById("modalText");
+
+    // cria os corações (só ícones)
+    mensagens.forEach((msg, i) => {
+      const btn = document.createElement("button");
+      btn.className = "heart-btn";
+      btn.setAttribute("aria-label", "Abrir mensagem " + (i+1));
+
+      const img = document.createElement("img");
+      img.src = "assets/heart.png";
+      img.alt = "Coração";
+
+      btn.appendChild(img);
+
+      btn.onclick = () => {
+        modalText.textContent = msg;
+        modal.classList.add("open");
+      };
+
+      heartsEl.appendChild(btn);
+    });
+
+    function closeModal(){
+      modal.classList.remove("open");
+    }
+    modal.addEventListener("click", (e) => {
+      if(e.target === modal) closeModal();
+    });
+  </script>
+</body>
+</html>

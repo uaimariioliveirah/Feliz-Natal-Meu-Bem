@@ -1,0 +1,45 @@
+<script>
+  const counters = document.querySelectorAll(".num");
+  const duration = 2500; // duração da animação (ms)
+  let started = false;
+
+  function animateCounters(){
+    if(started) return;
+    started = true;
+
+    counters.forEach(counter => {
+      const target = +counter.dataset.target;
+      const start = 0;
+      const startTime = performance.now();
+
+      function animate(now){
+        const progress = Math.min((now - startTime) / duration, 1);
+        const value = Math.floor(progress * (target - start) + start);
+        counter.textContent = value.toLocaleString("pt-BR");
+
+        if(progress < 1){
+          requestAnimationFrame(animate);
+        } else {
+          counter.textContent = target.toLocaleString("pt-BR");
+        }
+      }
+
+      requestAnimationFrame(animate);
+    });
+  }
+
+  /* OBSERVA QUANDO A ÁREA DOS CONTADORES ENTRA NA TELA */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        animateCounters();
+        observer.disconnect(); // dispara só uma vez
+      }
+    });
+  }, {
+    threshold: 0.4 // 40% visível já dispara
+  });
+
+  /* observa qualquer contador (todos estão na mesma área) */
+  observer.observe(document.querySelector(".counter"));
+</script>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>Você está pronto?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body{
+      margin:0;
+      background:#f5f1e8;
+    }
+
+    .wrap{
+      position:relative;
+      width:100%;
+      max-width:900px;
+      margin:0 auto;
+    }
+
+    img{
+      width:100%;
+      height:auto;
+      display:block;
+    }
+
+    .btn{
+      position:absolute;
+      border:none;
+      background:transparent;
+      cursor:pointer;
+    }
+
+    /* BOTÃO SIM */
+    .btn-sim{
+      left:33%;
+      top:73%;
+      width:18%;
+      height:8%;
+    }
+
+    /* BOTÃO NÃO */
+    .btn-nao{
+      left:55%;
+      top:73%;
+      width:18%;
+      height:8%;
+      transition: opacity 0.3s ease;
+    }
+
+    .btn-nao:hover{
+      opacity:0.35; /* fica claro */
+    }
+
+    @media(max-width:600px){
+      .btn-sim{ left:18%; width:30%; }
+      .btn-nao{ left:52%; width:30%; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <img src="assets/pagina1.png" alt="Você está pronto?">
+
+    <!-- SIM -->
+    <button class="btn btn-sim" onclick="irPagina2()"></button>
+
+    <!-- NÃO -->
+    <button class="btn btn-nao" onclick="irPagina2()"></button>
+  </div>
+
+  <script>
+    function irPagina2(){
+      window.location.href = "pagina2.html";
+    }
+  </script>
+</body>
+</html>

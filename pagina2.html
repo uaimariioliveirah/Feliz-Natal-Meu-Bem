@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Página 2</title>
+
+  <style>
+    body{margin:0;background:#f5f1e8;}
+    .wrap{
+      position:relative;
+      width:100%;
+      max-width:960px;
+      margin:0 auto;
+    }
+    .bg{
+      width:100%;
+      height:auto;
+      display:block;
+    }
+
+    /* VÍDEO POR CIMA DA IMAGEM */
+    .video-box{
+      position:absolute;
+
+      /* ✅ AJUSTE AQUI (valores em %) */
+      left: 8%;
+      top: 18%;
+      width: 84%;
+      height: 58%;
+
+      border-radius: 6px;
+      overflow:hidden;
+      background:#000;
+    }
+
+    .video-box video{
+      width:100%;
+      height:100%;
+      object-fit:cover; /* preenche o espaço */
+      display:block;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- fundo da página 2 -->
+    <img class="bg" src="assets/p2.png" alt="Página 2">
+
+    <!-- vídeo rodando no espaço do vídeo -->
+    <div class="video-box">
+      <video
+        src="assets/video1.mp4"
+        autoplay
+        muted
+        loop
+        playsinline
+        controls
+      ></video>
+    </div>
+  </div>
+</body>
+</html>
